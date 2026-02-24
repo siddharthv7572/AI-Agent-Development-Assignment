@@ -1,12 +1,14 @@
-memory_store = {}
+# memory.py
 
-def save_memory(session_id, query, answer):
-    if session_id not in memory_store:
-        memory_store[session_id] = []
-    memory_store[session_id].append({
+session_memory = {}
+
+def get_memory(session_id: str):
+    return session_memory.get(session_id, [])
+
+def update_memory(session_id: str, query: str, answer: str):
+    if session_id not in session_memory:
+        session_memory[session_id] = []
+    session_memory[session_id].append({
         "query": query,
         "answer": answer
     })
-
-def get_memory(session_id):
-    return memory_store.get(session_id, [])

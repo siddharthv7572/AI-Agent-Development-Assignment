@@ -1,21 +1,17 @@
-print(">>> RAG.PY LOADED <<<")
-from langchain_community.document_loaders import TextLoader
-from langchain_openai import OpenAIEmbeddings
+# rag.py
+
 from langchain_community.vectorstores import FAISS
+from langchain_community.embeddings import FakeEmbeddings
 
-_vector_store = None
+documents = [
+    "Employees are entitled to 12 casual leaves per year.",
+    "Office working hours are from 9 AM to 6 PM.",
+    "Company data must not be shared externally."
+]
 
-def get_vector_store():
-    global _vector_store
-    if _vector_store is None:
-        loader = TextLoader("documents/policy.txt")
-        documents = loader.load()
-        embeddings = OpenAIEmbeddings()
-        _vector_store = FAISS.from_documents(documents, embeddings)
-    return _vector_store
+embeddings = FakeEmbeddings(size=384)
+vectorstore = FAISS.from_texts(documents, embeddings)
 
-def answer_with_rag(query: str):
-    store = get_vector_store()
-    docs = store.similarity_search(query, k=2)
-    context = "\n".join([d.page_content for d in docs])
-    return context, ["policy.txt"]
+def retrieve_docs(query: str):
+    results = vectorstore.similarity_search(query, k=2)
+    return [r.page_content for r in results]

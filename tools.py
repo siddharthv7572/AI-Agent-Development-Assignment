@@ -1,3 +1,3 @@
-def needs_rag(query: str) -> bool:
-    keywords = ["leave", "policy", "office", "work from home"]
-    return any(word in query.lower() for word in keywords)
+# tools.py
+def search_docs(query, retrieved_chunks):
+    return "\n".join(retrieved_chunks)
