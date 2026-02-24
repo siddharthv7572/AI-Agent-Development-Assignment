@@ -1,10 +1,15 @@
 # agent.py
-from rag import retrieve_docs
 
-def agent_answer(query: str):
-    # Simple decision rule
-    if "policy" in query.lower() or "leave" in query.lower():
-        docs = retrieve_docs(query)
-        return f"Answer based on documents:\n{docs}", True
-    else:
-        return "This is a direct answer from the agent.", False
+def agent_answer(query: str, docs: list[str]):
+    """
+    Uses retrieved documents to form an answer
+    """
+
+    if not docs:
+        return "No relevant documents found."
+
+    response = "Answer based on documents:\n"
+    for doc in docs:
+        response += f"- {doc}\n"
+
+    return response
